@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоматология ВИТА ДЕНТИС — Озерск | Лечение, имплантация, детская стоматология</title>
+  <meta name="description" content="Стоматологическая клиника ВИТА ДЕНТИС в Озерске. 20+ лет опыта, 11 врачей, рейтинг 5.0 на Яндексе. Имплантация, лечение, протезирование, детская стоматология. Работаем до 21:00.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Стоматология ВИТА ДЕНТИС — Озерск">
+  <meta property="og:description" content="20+ лет заботимся о здоровье зубов. 11 врачей, собственный КТ, рейтинг 5.0.">
+  <meta property="og:image" content="/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vitadentis.ru/">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="canonical" href="https://vitadentis.ru/">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Dentist","name":"ВИТА ДЕНТИС",
+    "url":"https://vitadentis.ru/","telephone":"+7-35130-7-32-52",
+    "address":{"@type":"PostalAddress","streetAddress":"ул. Октябрьская 15а, пом. №3","addressLocality":"Озерск","addressRegion":"Челябинская область","postalCode":"456780","addressCountry":"RU"},
+    "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],
+    "aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"477"},"priceRange":"₽₽"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --c-teal:#0D9488;--c-teal-light:#2DD4BF;--c-teal-bright:#5EEAD4;
+      --c-gold:#D4A853;--c-gold-light:#F0D78C;
+      --c-emerald:#059669;--c-emerald-light:#34D399;
+      --c-laser:#00FF41;--c-laser-glow:rgba(0,255,65,.15);
+      --c-bg-dark:#030B0A;--c-bg-section:#051816;--c-bg-card:#0A2420;
+      --c-text-white:#ECFDF5;--c-text-muted:#94A3B8;
+      --glass-bg:rgba(10,36,32,.45);--glass-blur:blur(20px) saturate(1.5);
+      --grad-hero:linear-gradient(160deg,#030B0A 0%,#0A2E28 25%,#112F22 50%,#0D2921 75%,#030B0A 100%);
+      --grad-teal-gold:linear-gradient(135deg,var(--c-teal-light) 0%,var(--c-emerald) 40%,var(--c-gold) 100%);
+      --grad-shimmer:linear-gradient(110deg,var(--c-teal) 0%,var(--c-emerald-light) 25%,var(--c-gold-light) 50%,var(--c-teal-bright) 75%,var(--c-teal) 100%);
+      --font-heading:'Montserrat',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+      --ease-out-expo:cubic-bezier(.16,1,.3,1);
+      --ease-spring:cubic-bezier(.34,1.56,.64,1);
+    }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{font-size:16px;scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--c-bg-dark);color:var(--c-text-white);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none;cursor:none}
+    button{cursor:none}
+    .skip-link{position:absolute;top:-100%;left:1rem;background:var(--c-gold);color:var(--c-bg-dark);padding:.5rem 1rem;border-radius:0 0 .5rem .5rem;z-index:9999;font-weight:600;transition:top .2s}
+    .skip-link:focus{top:0}
+    .container{width:min(92%,1200px);margin-inline:auto;padding-inline:16px}
+
+    /* ============= LASER CURSOR ============= */
+    .laser-dot{
+      position:fixed;width:8px;height:8px;border-radius:50%;
+      background:var(--c-laser);
+      box-shadow:0 0 6px 2px var(--c-laser),0 0 20px 6px rgba(0,255,65,.4),0 0 60px 12px rgba(0,255,65,.15);
+      pointer-events:none;z-index:10001;
+      transform:translate(-50%,-50%);
+      transition:width .15s,height .15s,box-shadow .15s;
+      mix-blend-mode:screen;
+    }
+    .laser-dot.hover{
+      width:14px;height:14px;
+      box-shadow:0 0 10px 4px var(--c-laser),0 0 35px 10px rgba(0,255,65,.5),0 0 80px 20px rgba(0,255,65,.2);
+    }
+    .laser-trail{
+      position:fixed;pointer-events:none;z-index:10000;
+      width:4px;height:4px;border-radius:50%;
+      background:var(--c-laser);opacity:.5;
+      transform:translate(-50%,-50%);
+      mix-blend-mode:screen;
+    }
+
+    /* Laser beam that shoots from cursor on click */
+    .laser-burst{
+      position:fixed;pointer-events:none;z-index:10000;
+      width:2px;height:120px;
+      background:linear-gradient(180deg,var(--c-laser),transparent);
+      transform-origin:top center;
+      opacity:0;mix-blend-mode:screen;
+    }
+
+    /* ============= LIGHT EFFECTS ============= */
+    .mesh-bg{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(ellipse 600px 500px at 15% 15%,rgba(0,255,65,.06) 0%,transparent 70%),
+        radial-gradient(ellipse 500px 400px at 85% 25%,rgba(212,168,83,.06) 0%,transparent 70%),
+        radial-gradient(ellipse 550px 450px at 50% 80%,rgba(5,150,105,.08) 0%,transparent 70%);
+      background-size:200% 200%;
+      animation:mesh-drift 25s ease-in-out infinite;
+    }
+    @keyframes mesh-drift{0%,100%{background-position:0% 50%}25%{background-position:100% 0%}50%{background-position:100% 100%}75%{background-position:0% 100%}}
+
+    /* Laser scan lines (CRT-like, very subtle) */
+    .scan-lines{
+      position:fixed;inset:0;z-index:2;pointer-events:none;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,.008) 2px,rgba(0,255,65,.008) 4px);
+      animation:scan-scroll 8s linear infinite;
+    }
+    @keyframes scan-scroll{0%{background-position:0 0}100%{background-position:0 100px}}
+
+    /* Floating laser sparks */
+    .spark{
+      position:absolute;width:2px;height:2px;border-radius:50%;
+      background:var(--c-laser);opacity:0;pointer-events:none;
+      box-shadow:0 0 4px var(--c-laser);
+      animation:spark-float var(--dur,7s) infinite var(--delay,0s);
+    }
+    @keyframes spark-float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.6}50%{opacity:.3}90%{opacity:.5}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+
+    .site-header,main,footer{position:relative;z-index:3}
+
+    /* ============= PARALLAX WRAPPER ============= */
+    .parallax-section{
+      position:relative;
+      transform:translateZ(0);
+      will-change:transform;
+    }
+
+    /* ============= HEADER (minimal — no bar under logo) ============= */
+    .site-header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      padding:10px 0;
+      background:transparent;
+      transition:background .4s,backdrop-filter .4s,padding .3s;
+    }
+    .site-header.scrolled{
+      background:rgba(3,11,10,.85);
+      backdrop-filter:blur(24px) saturate(1.5);
+      -webkit-backdrop-filter:blur(24px) saturate(1.5);
+      padding:6px 0;
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:700;font-size:1.1rem}
+    .logo img{height:36px;width:auto}
+    .logo-text{background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s ease-in-out infinite}
+    @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+    .nav-links{display:flex;gap:22px;list-style:none;align-items:center}
+    .nav-links a{font-size:.82rem;font-weight:500;color:var(--c-text-muted);transition:color .25s;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--c-laser);box-shadow:0 0 6px var(--c-laser);transition:width .3s var(--ease-out-expo)}
+    .nav-links a:hover{color:var(--c-laser)}
+    .nav-links a:hover::after{width:100%}
+    .header-phone{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.85rem;color:var(--c-gold)}
+    .header-phone svg{width:16px;height:16px}
+    .header-cta{
+      padding:9px 22px;border-radius:50px;
+      background:var(--grad-teal-gold);background-size:200% 100%;
+      color:var(--c-bg-dark);font-weight:600;font-size:.82rem;
+      animation:shimmer 3s ease-in-out infinite;
+      transition:transform .2s var(--ease-spring),box-shadow .3s;
+    }
+    .header-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 6px 24px rgba(13,148,136,.4)}
+    .nav-toggle{display:none;background:none;border:none;color:var(--c-text-white);font-size:1.5rem;padding:4px}
+    @media(max-width:900px){
+      .nav-toggle{display:block}
+      .nav-links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,11,10,.97);backdrop-filter:blur(30px);gap:2rem;transform:translateX(100%);transition:transform .45s var(--ease-out-expo);z-index:999}
+      .nav-links.is-open{transform:translateX(0)}
+      .nav-links a{font-size:1.2rem}
+      .header-phone{display:none}
+    }
+
+    /* ============= SCROLL REVEAL + PARALLAX ============= */
+    .reveal{opacity:0;transform:translateY(36px) scale(.97);transition:opacity .7s var(--ease-out-expo),transform .7s var(--ease-out-expo)}
+    .reveal.is-visible{opacity:1;transform:none}
+    .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+    /* ============= GLOW ORBS ============= */
+    .glow-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;pointer-events:none;z-index:0}
+    .glow-orb-1{width:400px;height:400px;background:var(--c-laser);top:-10%;left:-5%;animation:orb 14s ease-in-out infinite}
+    .glow-orb-2{width:350px;height:350px;background:var(--c-gold);top:50%;right:-8%;animation:orb 18s ease-in-out infinite 4s}
+    .glow-orb-3{width:300px;height:300px;background:var(--c-emerald-light);bottom:-10%;left:30%;animation:orb 16s ease-in-out infinite 2s}
+    @keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-18px) scale(1.05)}66%{transform:translate(-18px,12px) scale(.95)}}
+
+    /* ============= BUTTONS ============= */
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:14px 28px;border-radius:50px;
+      font-family:var(--font-heading);font-size:.9375rem;font-weight:600;
+      border:none;transition:all .3s var(--ease-spring);
+      position:relative;overflow:hidden;
+    }
+    .btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .6s}
+    .btn:hover::before{left:120%}
+    .btn:active{transform:scale(.97)!important}
+    .btn-primary{background:var(--grad-teal-gold);background-size:200% 100%;color:var(--c-bg-dark);box-shadow:0 4px 20px rgba(13,148,136,.3);animation:shimmer 3s ease-in-out infinite}
+    .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 40px rgba(13,148,136,.4)}
+    .btn-outline{background:transparent;color:var(--c-text-white);border:1.5px solid rgba(45,212,191,.25);backdrop-filter:blur(8px)}
+    .btn-outline:hover{border-color:var(--c-teal-bright);background:rgba(45,212,191,.08);transform:translateY(-2px)}
+    .btn-gold{background:linear-gradient(135deg,var(--c-gold),var(--c-gold-light),var(--c-gold));background-size:200% 100%;color:var(--c-bg-dark);box-shadow:0 4px 20px rgba(212,168,83,.3);animation:shimmer 3s ease-in-out infinite}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(212,168,83,.45)}
+
+    /* ============= SECTION HEADINGS ============= */
+    .section-heading{text-align:center;margin-bottom:48px}
+    .section-heading h2{font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;line-height:1.2}
+    .heading-accent{background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite}
+    .section-heading p{color:var(--c-text-muted);margin-top:12px;max-width:560px;margin-inline:auto;font-size:.93rem}
+    .heading-line{width:50px;height:3px;background:var(--c-laser);border-radius:2px;margin:16px auto 0;box-shadow:0 0 8px var(--c-laser),0 0 20px rgba(0,255,65,.2)}
+
+    /* ============= HERO ============= */
+    .hero{
+      position:relative;min-height:100vh;min-height:100dvh;
+      display:flex;align-items:center;justify-content:center;
+      padding:100px 0 80px;background:var(--grad-hero);overflow:hidden;text-align:center;
+    }
+    .hero-content{position:relative;z-index:2;max-width:760px;margin-inline:auto}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 18px;border-radius:50px;
+      background:rgba(0,255,65,.06);border:1px solid rgba(0,255,65,.15);
+      font-size:.78rem;font-weight:600;color:var(--c-laser);
+      margin-bottom:26px;
+      opacity:0;transform:translateY(20px);animation:hero-in .7s var(--ease-out-expo) .3s forwards;
+    }
+    .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--c-laser);animation:pulse 2s ease-in-out infinite;box-shadow:0 0 6px var(--c-laser)}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+    .hero h1{font-family:var(--font-heading);font-size:clamp(1.9rem,5.2vw,3.3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;opacity:0;transform:translateY(30px);animation:hero-in .8s var(--ease-out-expo) .45s forwards}
+    .hero h1 .accent{background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite}
+    .hero-sub{font-size:clamp(.92rem,1.8vw,1.08rem);color:var(--c-text-muted);line-height:1.75;margin-top:20px;max-width:600px;margin-inline:auto;opacity:0;transform:translateY(20px);animation:hero-in .7s var(--ease-out-expo) .6s forwards}
+    .hero-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 12px;margin-top:24px;list-style:none;opacity:0;transform:translateY(20px);animation:hero-in .7s var(--ease-out-expo) .75s forwards}
+    .hero-perk{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;background:rgba(0,255,65,.04);border:1px solid rgba(0,255,65,.1);font-size:.82rem;color:var(--c-text-muted);transition:all .3s}
+    .hero-perk:hover{border-color:rgba(0,255,65,.3);background:rgba(0,255,65,.08);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,255,65,.08)}
+    .hero-perk svg{width:15px;height:15px;color:var(--c-laser)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px;opacity:0;transform:translateY(20px);animation:hero-in .7s var(--ease-out-expo) .9s forwards}
+    @keyframes hero-in{to{opacity:1;transform:none}}
+    .hero-stats{display:flex;justify-content:center;gap:36px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(0,255,65,.08);opacity:0;transform:translateY(20px);animation:hero-in .7s var(--ease-out-expo) 1s forwards}
+    .hero-stat{text-align:center}
+    .hero-stat-num{font-family:var(--font-heading);font-size:clamp(1.7rem,3.8vw,2.4rem);font-weight:800;background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite}
+    .hero-stat-label{font-size:.76rem;color:var(--c-text-muted);margin-top:5px}
+    .hero-rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;z-index:0;pointer-events:none}
+    .ring{position:absolute;border-radius:50%;border:1px solid}
+    .ring-1{inset:0;border-color:rgba(0,255,65,.04);animation:spin 35s linear infinite}
+    .ring-2{inset:60px;border-color:rgba(212,168,83,.03);animation:spin 28s linear infinite reverse}
+    .ring-3{inset:130px;border-color:rgba(0,255,65,.03);animation:spin 40s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:768px){.hero-stats{gap:18px;flex-wrap:wrap}.hero-rings{width:300px;height:300px}}
+
+    /* ============= CARDS — UNIVERSAL GLOW + EXPAND ============= */
+    .glow-card{
+      position:relative;overflow:hidden;
+      transition:all .4s var(--ease-out-expo);
+    }
+    .glow-card::after{
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),var(--c-laser-glow),transparent 60%);
+      opacity:0;transition:opacity .35s;pointer-events:none;
+    }
+    .glow-card:hover::after{opacity:1}
+    .glow-card:hover{
+      border-color:rgba(0,255,65,.18)!important;
+      box-shadow:0 0 30px rgba(0,255,65,.06),0 20px 50px rgba(0,0,0,.3);
+    }
+    /* Expand text on click */
+    .glow-card.expanded{z-index:10}
+    .glow-card.expanded p,.glow-card.expanded .service-price{
+      font-size:1.05rem;
+      line-height:1.8;
+      transition:font-size .3s,line-height .3s;
+    }
+    .glow-card p,.glow-card .service-price{transition:font-size .3s,line-height .3s}
+
+    /* ============= SERVICES — 3 per row minimum ============= */
+    .services-section{padding:100px 0;background:var(--c-bg-section);position:relative;overflow:hidden}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.services-grid{grid-template-columns:1fr}}
+    .service-card{
+      background:var(--glass-bg);backdrop-filter:var(--glass-blur);
+      border:1px solid rgba(45,212,191,.06);border-radius:20px;padding:30px 26px;
+    }
+    .service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--c-laser),var(--c-teal-bright),var(--c-gold));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out-expo)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,rgba(0,255,65,.1),rgba(5,150,105,.08));display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:transform .3s var(--ease-spring)}
+    .service-card:hover .service-icon{transform:scale(1.1) rotate(-3deg)}
+    .service-icon svg{width:24px;height:24px;color:var(--c-laser)}
+    .service-card h3{font-family:var(--font-heading);font-size:1.05rem;font-weight:600;margin-bottom:8px}
+    .service-card p{font-size:.85rem;color:var(--c-text-muted);line-height:1.65}
+    .service-price{display:inline-block;margin-top:14px;font-family:var(--font-heading);font-size:.85rem;font-weight:600;color:var(--c-gold-light)}
+
+    /* ============= WHY US — 3 per row, 2 rows = 6 ============= */
+    .why-section{padding:100px 0;background:var(--c-bg-dark);position:relative;overflow:hidden}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.why-grid{grid-template-columns:1fr}}
+    .why-card{padding:26px 22px;border-radius:18px;background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid rgba(45,212,191,.05)}
+    .why-card-num{font-family:var(--font-heading);font-size:2rem;font-weight:800;background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite;opacity:.6;margin-bottom:12px}
+    .why-card h3{font-family:var(--font-heading);font-size:1rem;font-weight:600;margin-bottom:7px}
+    .why-card p{font-size:.83rem;color:var(--c-text-muted);line-height:1.65}
+
+    /* ============= REVIEWS — FAST marquee ============= */
+    .reviews-section{padding:100px 0;background:var(--c-bg-dark);position:relative;overflow:hidden}
+    .reviews-marquee{overflow:hidden;margin-top:16px}
+    .reviews-track{display:flex;gap:18px;animation:marquee 18s linear infinite}
+    .reviews-marquee:hover .reviews-track{animation-play-state:paused}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .review-card{
+      flex:0 0 330px;background:var(--glass-bg);backdrop-filter:blur(16px);
+      border:1px solid rgba(45,212,191,.06);border-radius:18px;padding:24px;
+      transition:border-color .3s,transform .3s;
+    }
+    .review-card:hover{border-color:rgba(0,255,65,.15);transform:translateY(-3px)}
+    .review-stars{color:var(--c-gold-light);font-size:.88rem;letter-spacing:2px;margin-bottom:10px}
+    .review-text{font-size:.85rem;color:var(--c-text-muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+    .review-author{margin-top:14px;display:flex;align-items:center;gap:10px}
+    .review-avatar{width:36px;height:36px;border-radius:50%;background:var(--grad-teal-gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;color:var(--c-bg-dark);flex-shrink:0}
+    .review-name{font-size:.83rem;font-weight:600}
+    .review-source{font-size:.73rem;color:var(--c-text-muted)}
+    .reviews-bar{display:flex;align-items:center;justify-content:center;gap:36px;margin-top:40px;padding:28px;border-radius:18px;background:var(--glass-bg);backdrop-filter:blur(16px);border:1px solid rgba(45,212,191,.07)}
+    .reviews-bar-num{font-family:var(--font-heading);font-size:1.9rem;font-weight:800;background:var(--grad-shimmer);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite}
+    .reviews-bar-label{font-size:.76rem;color:var(--c-text-muted);margin-top:4px;text-align:center}
+    @media(max-width:600px){.reviews-bar{flex-direction:column;gap:18px}}
+
+    /* ============= PROCESS — 4 per row ============= */
+    .process-section{padding:100px 0;background:var(--c-bg-section);position:relative;overflow:hidden}
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    @media(max-width:900px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.process-steps{grid-template-columns:1fr}}
+    .step-card{padding:26px 22px;border-radius:18px;background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid rgba(45,212,191,.06)}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:var(--grad-teal-gold);font-family:var(--font-heading);font-weight:800;font-size:1rem;color:var(--c-bg-dark);margin-bottom:14px;box-shadow:0 4px 14px rgba(0,255,65,.15)}
+    .step-card h3{font-family:var(--font-heading);font-size:.95rem;font-weight:600;margin-bottom:7px}
+    .step-card p{font-size:.82rem;color:var(--c-text-muted);line-height:1.65}
+
+    /* ============= GUARANTEES — 4 per row ============= */
+    .guarantees-section{padding:100px 0;background:var(--c-bg-dark);position:relative;overflow:hidden}
+    .guarantees-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    @media(max-width:1000px){.guarantees-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.guarantees-grid{grid-template-columns:1fr}}
+    .guarantee-card{display:flex;gap:14px;padding:24px;border-radius:16px;background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid rgba(212,168,83,.06)}
+    .guarantee-icon{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(0,255,65,.1),rgba(212,168,83,.06));display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease-spring)}
+    .guarantee-card:hover .guarantee-icon{transform:scale(1.1) rotate(3deg)}
+    .guarantee-icon svg{width:20px;height:20px;color:var(--c-laser)}
+    .guarantee-card h3{font-family:var(--font-heading);font-size:.9rem;font-weight:600;margin-bottom:5px}
+    .guarantee-card p{font-size:.8rem;color:var(--c-text-muted);line-height:1.6}
+
+    /* ============= DOCS ============= */
+    .docs-section{padding:80px 0;background:var(--c-bg-section);position:relative;overflow:hidden}
+    .docs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    @media(max-width:900px){.docs-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.docs-grid{grid-template-columns:1fr}}
+    .doc-card{display:flex;align-items:center;gap:12px;padding:20px;border-radius:14px;background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid rgba(45,212,191,.05);transition:all .3s}
+    .doc-card:hover{border-color:rgba(0,255,65,.18);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .doc-icon{flex-shrink:0;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(212,168,83,.1),rgba(0,255,65,.05));display:flex;align-items:center;justify-content:center}
+    .doc-icon svg{width:18px;height:18px;color:var(--c-gold-light)}
+    .doc-title{font-size:.84rem;font-weight:500;transition:color .3s}
+    .doc-card:hover .doc-title{color:var(--c-laser)}
+
+    /* ============= GALLERY — with real Unsplash photos, 3 per row ============= */
+    .gallery-section{padding:80px 0;background:var(--c-bg-dark);position:relative;overflow:hidden}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.gallery-grid{grid-template-columns:1fr}}
+    .gallery-item{border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative;transition:transform .4s var(--ease-out-expo)}
+    .gallery-item:hover{transform:scale(1.02);box-shadow:0 0 25px rgba(0,255,65,.08),0 16px 40px rgba(0,0,0,.3)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out-expo),filter .5s}
+    .gallery-item:hover img{transform:scale(1.1);filter:brightness(1.15)}
+    .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,11,10,.6) 100%);pointer-events:none}
+    .gallery-caption{position:absolute;bottom:12px;left:14px;z-index:2;font-size:.78rem;color:var(--c-text-muted);font-weight:500;letter-spacing:.02em}
+
+    /* ============= CTA ============= */
+    .cta-section{padding:100px 0;background:var(--grad-hero);position:relative;overflow:hidden;text-align:center}
+    .cta-section .container{position:relative;z-index:2}
+    .cta-section h2{font-family:var(--font-heading);font-size:clamp(1.5rem,4.2vw,2.6rem);font-weight:700;margin-bottom:14px;line-height:1.2}
+    .cta-desc{color:var(--c-text-muted);max-width:500px;margin:0 auto 32px;font-size:1rem;line-height:1.7}
+    .cta-gift{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:14px;background:rgba(0,255,65,.05);border:1px solid rgba(0,255,65,.15);color:var(--c-laser);font-size:.86rem;font-weight:500;margin-bottom:26px;animation:gift-glow 3s ease-in-out infinite}
+    @keyframes gift-glow{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 25px rgba(0,255,65,.1)}}
+    .cta-gift svg{width:18px;height:18px;color:var(--c-laser)}
+
+    /* ============= CONTACTS ============= */
+    .contacts-section{padding:80px 0;background:var(--c-bg-section);position:relative;overflow:hidden}
+    .contacts-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+    @media(max-width:768px){.contacts-wrapper{grid-template-columns:1fr}}
+    .contacts-list{display:flex;flex-direction:column;gap:16px}
+    .contact-row{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:13px;background:rgba(0,255,65,.02);border:1px solid rgba(0,255,65,.04);transition:all .3s}
+    .contact-row:hover{background:rgba(0,255,65,.05);border-color:rgba(0,255,65,.1)}
+    .contact-row-icon{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(0,255,65,.08),rgba(5,150,105,.05));display:flex;align-items:center;justify-content:center}
+    .contact-row-icon svg{width:18px;height:18px;color:var(--c-laser)}
+    .contact-row-text strong{display:block;font-size:.82rem;font-weight:600}
+    .contact-row-text span{display:block;font-size:.86rem;color:var(--c-text-muted);margin-top:2px}
+    .contact-row-text a{color:var(--c-teal-bright);transition:color .2s}
+    .contact-row-text a:hover{color:var(--c-laser)}
+    .contacts-map{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--c-bg-card);border:1px solid rgba(0,255,65,.06)}
+    .contacts-map iframe{width:100%;height:100%;border:none}
+    .social-row{display:flex;gap:10px;margin-top:6px}
+    .social-icon{width:38px;height:38px;border-radius:10px;background:rgba(0,255,65,.05);border:1px solid rgba(0,255,65,.08);display:flex;align-items:center;justify-content:center;transition:all .3s var(--ease-spring)}
+    .social-icon:hover{background:rgba(0,255,65,.12);border-color:rgba(0,255,65,.2);transform:translateY(-2px)}
+    .social-icon svg{width:16px;height:16px;color:var(--c-laser)}
+
+    /* ============= FOOTER ============= */
+    .site-footer{padding:32px 0;background:var(--c-bg-dark);border-top:1px solid rgba(0,255,65,.04);text-align:center}
+    .footer-text{font-size:.76rem;color:var(--c-text-muted);line-height:1.7}
+    .footer-text a{color:var(--c-teal-bright)}
+    .footer-links{display:flex;justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+    .footer-links a{font-size:.76rem;color:var(--c-text-muted);transition:color .2s}
+    .footer-links a:hover{color:var(--c-laser)}
+
+    /* ============= REDUCED MOTION ============= */
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .reviews-track{animation:none!important}
+      body{cursor:auto}a,button{cursor:auto}
+      .laser-dot,.laser-trail,.scan-lines{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg" aria-hidden="true"></div>
+  <div class="scan-lines" aria-hidden="true"></div>
+
+  <!-- LASER CURSOR -->
+  <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
+
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <!-- HEADER — minimal, no bar under logo -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo" aria-label="ВИТА ДЕНТИС — Главная">
+          <img src="/logo-vitadentis.svg" alt="ВИТА ДЕНТИС" width="40" height="40">
+          <span class="logo-text">ВИТА ДЕНТИС</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Открыть меню">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <nav>
+          <ul class="nav-links" id="navMenu" role="list">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#gallery">Клиника</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+            <li><a href="tel:+73513073252" class="header-phone"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>7-32-52</a></li>
+            <li><a href="#cta" class="header-cta">Записаться</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero parallax-section" id="hero" data-parallax-speed="0.3">
+      <!-- Laser sparks -->
+      <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1">
+        <div class="spark" style="left:10%;--dur:6s;--delay:0s"></div>
+        <div class="spark" style="left:25%;--dur:8s;--delay:1.5s"></div>
+        <div class="spark" style="left:45%;--dur:5s;--delay:3s"></div>
+        <div class="spark" style="left:60%;--dur:9s;--delay:.5s"></div>
+        <div class="spark" style="left:78%;--dur:7s;--delay:2s"></div>
+        <div class="spark" style="left:92%;--dur:6.5s;--delay:4s"></div>
+      </div>
+      <div class="hero-rings" aria-hidden="true"><div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div></div>
+      <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+      <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>Работаем с 2003 года · Рейтинг 5.0</div>
+          <h1 id="hero-heading">Здоровые зубы и&nbsp;<span class="accent">уверенная улыбка</span> для&nbsp;всей&nbsp;семьи</h1>
+          <p class="hero-sub">Лечение, имплантация, протезирование и&nbsp;детская стоматология в&nbsp;одной клинике. 11&nbsp;врачей со&nbsp;стажем до&nbsp;36&nbsp;лет. Работаем до&nbsp;21:00&nbsp;— чтобы вам не&nbsp;пришлось отпрашиваться с&nbsp;работы.</p>
+          <ul class="hero-perks" role="list">
+            <li class="hero-perk"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Собственный КТ-аппарат — 3D за 5 минут</li>
+            <li class="hero-perk"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Точная стоимость на первом визите</li>
+            <li class="hero-perk"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Без записи при острой боли</li>
+          </ul>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary">Записаться на приём <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+            <a href="tel:+73513073252" class="btn btn-outline"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>Позвонить</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">лет в Озерске</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">11</div><div class="hero-stat-label">врачей</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">5.0</div><div class="hero-stat-label">рейтинг</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">477</div><div class="hero-stat-label">оценок</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES (6 cards = 2 rows × 3) ===== -->
+    <section class="services-section parallax-section" id="services" data-parallax-speed="0.15">
+      <div class="glow-orb glow-orb-3" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>Все направления — <span class="heading-accent">в одной клинике</span></h2>
+          <p>Терапия, хирургия, ортопедия, ортодонтия и детский приём.</p>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="services-grid">
+          <div class="service-card glow-card reveal"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><h3>Лечение без боли</h3><p>Современная анестезия, работа под коффердамом. Пломба, которая прослужит годы.</p><span class="service-price">от 7 500 ₽</span></div>
+          <div class="service-card glow-card reveal reveal-d1"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div><h3>Имплантация «под ключ»</h3><p>КТ + имплант + коронка в одном месте. Osstem, Bredent, NeoDent.</p><span class="service-price">от 32 000 ₽</span></div>
+          <div class="service-card glow-card reveal reveal-d2"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3>Детская стоматология</h3><p>Без слёз и истерик. Специалисты со стажем 27 и 28 лет.</p><span class="service-price">от 500 ₽</span></div>
+          <div class="service-card glow-card reveal"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><h3>Протезирование</h3><p>Коронки, мосты, виниры. Главврач — ортопед со стажем 36 лет.</p><span class="service-price">от 10 500 ₽</span></div>
+          <div class="service-card glow-card reveal reveal-d1"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg></div><h3>Ортодонтия</h3><p>Брекеты, DamonQ, элайнеры. Ортодонт с 23-летним опытом.</p><span class="service-price">от 30 000 ₽</span></div>
+          <div class="service-card glow-card reveal reveal-d2"><div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div><h3>Профгигиена и отбеливание</h3><p>Air Flow + ультразвук за 1 визит, 40–60 минут.</p><span class="service-price">от 5 200 ₽</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY US (6 cards = 2 rows × 3) ===== -->
+    <section class="why-section parallax-section" id="why" data-parallax-speed="0.1">
+      <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>Вы знаете, <span class="heading-accent">за что платите</span> — до начала лечения</h2>
+          <p>Показываем снимок, объясняем ситуацию, даём план с ценой.</p>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card glow-card reveal"><div class="why-card-num">01</div><h3>Прозрачная стоимость</h3><p>Письменный план с конкретной суммой. Без «сюрпризов».</p></div>
+          <div class="why-card glow-card reveal reveal-d1"><div class="why-card-num">02</div><h3>КТ-аппарат в клинике</h3><p>3D-снимок за 5 минут. Без направлений в другое место.</p></div>
+          <div class="why-card glow-card reveal reveal-d2"><div class="why-card-num">03</div><h3>Приём до 21:00</h3><p>Будни до 21:00, суббота до 15:00. Не теряйте рабочий день.</p></div>
+          <div class="why-card glow-card reveal"><div class="why-card-num">04</div><h3>Один врач от начала до конца</h3><p>Знает вашу историю, на связи после лечения.</p></div>
+          <div class="why-card glow-card reveal reveal-d1"><div class="why-card-num">05</div><h3>Острая боль — без очереди</h3><p>Звоните — найдём окно и примем в тот же день.</p></div>
+          <div class="why-card glow-card reveal reveal-d2"><div class="why-card-num">06</div><h3>Всё в одном месте</h3><p>Диагностика, лечение, протезирование — не нужно ехать в Челябинск.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS (fast marquee) ===== -->
+    <section class="reviews-section parallax-section" id="reviews" data-parallax-speed="0.08">
+      <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>477 оценок — <span class="heading-accent">все пять звёзд</span></h2>
+          <p>Реальные отзывы пациентов из Озерска.</p>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="reviews-marquee">
+        <div class="reviews-track">
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Много лет лечимся здесь. Уверенные «лёгкие» руки, работает красиво, надёжно. Доверяем полностью.</div><div class="review-author"><div class="review-avatar">П</div><div><div class="review-name">Пациент</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Два сложных зуба мудрости. Безболезненно, быстро, без осложнений. Настоящий профессионал!</div><div class="review-author"><div class="review-avatar">А</div><div><div class="review-name">Анастасия</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Особенная благодарность Елене Владимировне Гришаниной — врач высшей категории! Профессионал, которому доверяешь.</div><div class="review-author"><div class="review-avatar">Е</div><div><div class="review-name">Елена</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">10 лет хожу сюда. Персонал крутой, оборудование современное. Всё круто!</div><div class="review-author"><div class="review-avatar">Д</div><div><div class="review-name">Дмитрий</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Ребёнок боялся, но после доктора — больше не боится! Быстро и качественно.</div><div class="review-author"><div class="review-avatar">М</div><div><div class="review-name">Мария</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Имплантация на высоком уровне! Внимательный персонал, всё по плану.</div><div class="review-author"><div class="review-avatar">Н</div><div><div class="review-name">Надежда</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Работают профессионалы. Чувствуется, за что отдаёшь деньги. Рекомендую.</div><div class="review-author"><div class="review-avatar">И</div><div><div class="review-name">Игорь</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <!-- Duplicates -->
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Много лет лечимся здесь. Уверенные руки, надёжно. Доверяем полностью.</div><div class="review-author"><div class="review-avatar">П</div><div><div class="review-name">Пациент</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Безболезненно, быстро, без осложнений. Профессионал!</div><div class="review-author"><div class="review-avatar">А</div><div><div class="review-name">Анастасия</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Благодарность Гришаниной Е.В.! Врач высшей категории.</div><div class="review-author"><div class="review-avatar">Е</div><div><div class="review-name">Елена</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">10 лет хожу. Персонал крутой, оборудование современное!</div><div class="review-author"><div class="review-avatar">Д</div><div><div class="review-name">Дмитрий</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Ребёнок больше не боится. Шикарный врач!</div><div class="review-author"><div class="review-avatar">М</div><div><div class="review-name">Мария</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Имплантация на высоком уровне! Благодарность персоналу.</div><div class="review-author"><div class="review-avatar">Н</div><div><div class="review-name">Надежда</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Профессионалы. Рекомендую.</div><div class="review-author"><div class="review-avatar">И</div><div><div class="review-name">Игорь</div><div class="review-source">Яндекс.Карты</div></div></div></div>
+        </div>
+      </div>
+      <div class="container" style="position:relative;z-index:1">
+        <div class="reviews-bar reveal">
+          <div><div class="reviews-bar-num">5.0</div><div class="reviews-bar-label">Рейтинг</div></div>
+          <div><div class="reviews-bar-num">477</div><div class="reviews-bar-label">Оценок</div></div>
+          <div><div class="reviews-bar-num">20+</div><div class="reviews-bar-label">Лет работы</div></div>
+          <div><div class="reviews-bar-num">10 лет</div><div class="reviews-bar-label">Постоянные пациенты</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS (4 per row) ===== -->
+    <section class="process-section parallax-section" id="process" data-parallax-speed="0.12">
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>От звонка до улыбки — <span class="heading-accent">4 шага</span></h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="process-steps">
+          <div class="step-card glow-card reveal"><div class="step-num">1</div><h3>Запись</h3><p>Звоните или оставьте заявку. Подберём удобное время.</p></div>
+          <div class="step-card glow-card reveal reveal-d1"><div class="step-num">2</div><h3>КТ + осмотр</h3><p>3D-снимок, осмотр, объяснение простым языком.</p></div>
+          <div class="step-card glow-card reveal reveal-d2"><div class="step-num">3</div><h3>План с ценой</h3><p>Письменный план: что, сколько визитов, точная сумма.</p></div>
+          <div class="step-card glow-card reveal reveal-d3"><div class="step-num">4</div><h3>Лечение</h3><p>Работаем по плану. Напомним о контроле через 6 месяцев.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GUARANTEES (4 per row) ===== -->
+    <section class="guarantees-section parallax-section" id="guarantees" data-parallax-speed="0.1">
+      <div class="glow-orb glow-orb-3" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>Лечим так, чтобы вы вернулись <span class="heading-accent">только на профилактику</span></h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="guarantees-grid">
+          <div class="guarantee-card glow-card reveal"><div class="guarantee-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><div><h3>Гарантия на все работы</h3><p>Документально. Если что-то не так — исправим бесплатно.</p></div></div>
+          <div class="guarantee-card glow-card reveal reveal-d1"><div class="guarantee-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div><div><h3>Сертифицированные материалы</h3><p>Osstem, Bredent, NeoDent. Всё с документами.</p></div></div>
+          <div class="guarantee-card glow-card reveal reveal-d2"><div class="guarantee-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><h3>Фиксированная цена</h3><p>Сумма в плане = сумма в чеке. Без сюрпризов.</p></div></div>
+          <div class="guarantee-card glow-card reveal reveal-d3"><div class="guarantee-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div><h3>Врач на связи</h3><p>После операции — осмотр в любой момент без доплаты.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DOCS (4 per row) ===== -->
+    <section class="docs-section" id="docs">
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>Лицензии и <span class="heading-accent">документы</span></h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="docs-grid">
+          <a href="/docs/license.pdf" class="doc-card reveal" target="_blank" rel="noopener"><div class="doc-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div><span class="doc-title">Лицензия</span></a>
+          <a href="/docs/registration.pdf" class="doc-card reveal reveal-d1" target="_blank" rel="noopener"><div class="doc-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div><span class="doc-title">Регистрация</span></a>
+          <a href="/docs/sanitary.pdf" class="doc-card reveal reveal-d2" target="_blank" rel="noopener"><div class="doc-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div><span class="doc-title">СЭЗ</span></a>
+          <a href="/docs/privacy-policy.pdf" class="doc-card reveal reveal-d3" target="_blank" rel="noopener"><div class="doc-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div><span class="doc-title">Конфиденциальность</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY (6 photos = 2 rows × 3, real Unsplash) ===== -->
+    <section class="gallery-section parallax-section" id="gallery" data-parallax-speed="0.12">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Посмотрите, <span class="heading-accent">где вас будут лечить</span></h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=450&fit=crop&q=80" alt="Современный стоматологический кабинет" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">Терапевтический кабинет</span>
+          </div>
+          <div class="gallery-item reveal reveal-d1">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=450&fit=crop&q=80" alt="Стоматологическое кресло и оборудование" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">Кресло и оборудование</span>
+          </div>
+          <div class="gallery-item reveal reveal-d2">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=450&fit=crop&q=80" alt="Стерильные инструменты" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">Стерилизационная</span>
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&h=450&fit=crop&q=80" alt="Зона ресепшен стоматологии" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">Ресепшен</span>
+          </div>
+          <div class="gallery-item reveal reveal-d1">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=450&fit=crop&q=80" alt="Рентген-аппарат" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">КТ-аппарат</span>
+          </div>
+          <div class="gallery-item reveal reveal-d2">
+            <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600&h=450&fit=crop&q=80" alt="Хирургический кабинет стоматологии" width="600" height="450" loading="lazy">
+            <span class="gallery-caption">Хирургический кабинет</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section parallax-section" id="cta" data-parallax-speed="0.2">
+      <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+      <div class="glow-orb glow-orb-3" aria-hidden="true"></div>
+      <div class="container">
+        <div class="reveal"><div class="cta-gift"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Консультация + панорамный снимок — бесплатно</div></div>
+        <h2 class="reveal">Запишитесь — узнайте точный план<br>и стоимость лечения</h2>
+        <p class="cta-desc reveal">Первый визит — 30 минут. Уйдёте с пониманием: что делать, сколько стоит, сколько времени.</p>
+        <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="tel:+73513073252" class="btn btn-gold"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>8 (35130) 7-32-52</a>
+          <a href="#contacts" class="btn btn-primary">Записаться онлайн <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTS ===== -->
+    <section class="contacts-section" id="contacts">
+      <div class="container" style="position:relative;z-index:1">
+        <div class="section-heading reveal">
+          <h2>Октябрьская, 15а — <span class="heading-accent">центр Озерска</span></h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+        <div class="contacts-wrapper">
+          <div class="contacts-list reveal">
+            <div class="contact-row"><div class="contact-row-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="contact-row-text"><strong>Адрес</strong><span>г. Озерск, ул. Октябрьская, 15а, пом. №3</span></div></div>
+            <div class="contact-row"><div class="contact-row-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div class="contact-row-text"><strong>Телефоны</strong><span><a href="tel:+73513073252">8 (35130) 7-32-52</a>, <a href="tel:+73513075232">7-52-32</a></span></div></div>
+            <div class="contact-row"><div class="contact-row-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div class="contact-row-text"><strong>Режим работы</strong><span>Пн–Пт: 9:00–21:00, Сб: 9:00–15:00</span></div></div>
+            <div class="contact-row"><div class="contact-row-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></div><div class="contact-row-text"><strong>Мы в сети</strong><div class="social-row"><a href="https://vk.com/vitadentisozersk" class="social-icon" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.847 2.49 2.27 4.675 2.862 4.675.22 0 .322-.102.322-.66V10.07c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.78 1.203 1.254.745.847 1.32 1.558 1.473 2.05.17.491-.085.745-.576.745z"/></svg></a></div></div></div>
+          </div>
+          <div class="contacts-map reveal reveal-d2"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A...&amp;source=constructor" title="Карта ВИТА ДЕНТИС" loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-text">&copy; 2003–2026 ООО «ВИТА ДЕНТИС». Лицензия на медицинскую деятельность.<br>Имеются противопоказания. Необходима консультация специалиста.</p>
+      <div class="footer-links">
+        <a href="/docs/privacy-policy.pdf">Конфиденциальность</a>
+        <a href="/docs/license.pdf">Лицензия</a>
+        <a href="https://vk.com/vitadentisozersk" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (()=>{
+    'use strict';
+
+    // === LASER CURSOR ===
+    const dot=document.getElementById('laserDot');
+    const trails=[];const TRAIL_COUNT=6;
+    for(let i=0;i<TRAIL_COUNT;i++){
+      const t=document.createElement('div');t.className='laser-trail';
+      t.style.opacity=(.4-i*.06).toString();
+      t.style.width=t.style.height=(3-i*.3)+'px';
+      document.body.appendChild(t);trails.push({el:t,x:0,y:0});
+    }
+    let mx=0,my=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'},{passive:true});
+
+    // Trail animation
+    (function animTrail(){
+      let px=mx,py=my;
+      trails.forEach((t,i)=>{
+        const speed=.15-i*.015;
+        t.x+=(px-t.x)*speed;t.y+=(py-t.y)*speed;
+        t.el.style.left=t.x+'px';t.el.style.top=t.y+'px';
+        px=t.x;py=t.y;
+      });
+      requestAnimationFrame(animTrail);
+    })();
+
+    // Hover state
+    const interactives=document.querySelectorAll('a,button,.glow-card,.gallery-item,.review-card');
+    interactives.forEach(el=>{
+      el.addEventListener('mouseenter',()=>dot.classList.add('hover'));
+      el.addEventListener('mouseleave',()=>dot.classList.remove('hover'));
+    });
+
+    // Laser burst on click
+    document.addEventListener('click',e=>{
+      const b=document.createElement('div');b.className='laser-burst';
+      b.style.left=(e.clientX-1)+'px';b.style.top=e.clientY+'px';
+      b.style.opacity='1';document.body.appendChild(b);
+      b.animate([
+        {opacity:1,height:'120px',transform:'scaleY(1)'},
+        {opacity:0,height:'0px',transform:'scaleY(0)'}
+      ],{duration:350,easing:'ease-out'});
+      setTimeout(()=>b.remove(),400);
+    });
+
+    // Hide laser on mobile
+    if(!window.matchMedia('(pointer:fine)').matches){
+      dot.style.display='none';
+      trails.forEach(t=>t.el.style.display='none');
+      document.body.style.cursor='auto';
+      document.querySelectorAll('a,button').forEach(el=>el.style.cursor='auto');
+    }
+
+    // === SCROLL REVEAL ===
+    const obs=new IntersectionObserver(e=>e.forEach(t=>{
+      if(t.isIntersecting){t.target.classList.add('is-visible');obs.unobserve(t.target)}
+    }),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // === STICKY HEADER ===
+    const hdr=document.querySelector('.site-header');
+    let hTick=false;
+    window.addEventListener('scroll',()=>{
+      if(!hTick){requestAnimationFrame(()=>{hdr.classList.toggle('scrolled',scrollY>40);hTick=false});hTick=true}
+    },{passive:true});
+
+    // === MOBILE NAV ===
+    const tog=document.getElementById('navToggle'),menu=document.getElementById('navMenu');
+    if(tog&&menu){
+      tog.addEventListener('click',()=>{const o=menu.classList.toggle('is-open');tog.setAttribute('aria-expanded',o)});
+      menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('is-open');tog.setAttribute('aria-expanded','false')}));
+    }
+
+    // === SMOOTH SCROLL ===
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
+    });
+
+    // === PARALLAX ===
+    const pSections=document.querySelectorAll('.parallax-section');
+    let pTick=false;
+    window.addEventListener('scroll',()=>{
+      if(!pTick){requestAnimationFrame(()=>{
+        const sy=window.scrollY;
+        pSections.forEach(s=>{
+          const speed=parseFloat(s.dataset.parallaxSpeed)||.1;
+          const rect=s.getBoundingClientRect();
+          const offset=(rect.top+rect.height/2-window.innerHeight/2)*speed;
+          s.style.transform=`translateY(${offset}px) translateZ(0)`;
+        });
+        pTick=false;
+      });pTick=true}
+    },{passive:true});
+
+    // === CARD GLOW (mouse tracking) ===
+    document.querySelectorAll('.glow-card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--my',(e.clientY-r.top)+'px');
+      },{passive:true});
+    });
+
+    // === CARD EXPAND TEXT ON CLICK ===
+    document.querySelectorAll('.glow-card').forEach(card=>{
+      card.addEventListener('click',()=>{
+        card.classList.toggle('expanded');
+      });
+    });
+
+  })();
+  </script>
+</body>
+</html>
